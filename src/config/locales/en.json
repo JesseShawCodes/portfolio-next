@@ -17,7 +17,7 @@
   "home": {
     "heading": "My name is Jesse. I am a Full Stack Developer",
     "subHeading": "From logic to layout, my goal is to build experiences in my work that feel good to use and are fun to share.",
-    "content": "I am a Full Stack Developer currently working on a Learning Management System application at Amentum. I love coding not just for the challenge, but because it is a form of creation - taking ideas from sketch to screen. Whether it's crafting clean APIs or intuitive front ends, I enjoy the whole stack. I am passionate about collaborating with developers, designers, and big thinkers who care about quality and aren't afraid to experiment. If you are someone who builds with curiosity and purpose, we will probably get along just great.",
+    "content": "I am a Full Stack Developer currently working as part of the Patient Portal team at MDLive. I love coding not just for the challenge, but because it is a form of creation - taking ideas from sketch to screen. Whether it's crafting clean APIs or intuitive front ends, I enjoy the whole stack. I am passionate about collaborating with developers, designers, and big thinkers who care about quality and aren't afraid to experiment. If you are someone who builds with curiosity and purpose, we will probably get along just great.",
     "imageAlt": "Jesse Shaw picture",
     "ctaProjects": "Projects I am working on",
     "ctaResume": "My Resume"
@@ -49,11 +49,39 @@
   },
   "portfolio": {
     "heading": "Projects",
-    "intro": "My time is currently being taken up by my full time role as a Full Stack Developer at MDLive. But I do wanna make sure I am putting in extra time to keep up with new tools and work on some of my own projects to stay sharp.",
-    "githubPrompt": "If you would like to keep up with all of the other work I am doing outside of my work at Amentum, please check out my GitHub projects below or",
+    "intro": "My professional experience is rooted in Ruby on Rails, but I use my personal projects as an opportunity to explore other technologies, languages, and frameworks. From building applications with Python and Django to experimenting with new tools and technologies, these projects allow me to broaden my skill set, explore different approaches to software development, and continue growing as a developer outside of my full time role as a Full Stack Developer at MDLive.",
+    "githubPrompt": "If you would like to keep up with all of the other work I am doing outside of my work at MDLive, please check out my GitHub projects below or",
     "githubLinkText": "visit my GitHub profile",
+    "githubRepoLabel": "GitHub",
+    "lastUpdatedLabel": "Last updated",
+    "createdAtLabel": "Created",
     "loading": "Loading...",
     "projects": [
+      {
+        "name": "PixelBloom",
+        "description": [
+          "PixelBloom is a generative art studio where you tune algorithms, seeds, and palettes to create compositions, then export them as PNG or SVG. Generation runs in the browser via a Web Worker or on a FastAPI backend, with a local gallery for reloading saved pieces."
+        ],
+        "link": "https://pixel-bloom.netlify.app",
+        "github": "https://github.com/JesseShawCodes/pixel-bloom",
+        "logo": {
+          "url": "/bloom_logo.png"
+        },
+        "technologies": [
+          {
+            "title": "Frontend",
+            "list": ["React", "Next.js", "TypeScript", "Tailwind CSS"]
+          },
+          {
+            "title": "Backend",
+            "list": ["FastAPI", "Python", "Pydantic"]
+          },
+          {
+            "title": "Tooling",
+            "list": ["Jest", "Playwright", "Pytest", "Docker", "Netlify", "GitHub Actions"]
+          }
+        ]
+      },
       {
         "name": "Dadgad",
         "description": [
@@ -62,6 +90,7 @@
           "The project explores the intersection of music discovery, interactive experiences, and full-stack application architecture, with an emphasis on turning subjective listening preferences into a structured, competitive, and engaging experience."
         ],
         "link": "https://dadgad.netlify.app",
+        "github": "https://github.com/JesseShawCodes/Dadgad",
         "logo": {
           "url": "/dadgad_logo.png"
         },
@@ -79,37 +108,13 @@
             "list": ["Jest", "Git", "Netlify"]
           }
         ]
-      },
-      {
-        "name": "PixelBloom",
-        "description": [
-          "PixelBloom is a generative art studio where you tune algorithms, seeds, and palettes to create compositions, then export them as PNG or SVG. Generation runs in the browser via a Web Worker or on a FastAPI backend, with a local gallery for reloading saved pieces."
-        ],
-        "link": "https://pixel-bloom.netlify.app",
-        "logo": {
-          "url": "/pixelbloom_logo.png"
-        },
-        "technologies": [
-          {
-            "title": "Frontend",
-            "list": ["React", "Next.js", "TypeScript", "Tailwind CSS"]
-          },
-          {
-            "title": "Backend",
-            "list": ["FastAPI", "Python", "Pydantic"]
-          },
-          {
-            "title": "Tooling",
-            "list": ["Jest", "Playwright", "Pytest", "Docker", "Netlify", "GitHub Actions"]
-          }
-        ]
       }
     ],
     "repos": [
       {
         "name": "portfolio-next",
         "url": "https://github.com/JesseShawCodes/portfolio-next",
-        "pinned": true
+        "pinned": false
       },
       {
         "name": "juce_synth_1",
@@ -117,9 +122,14 @@
         "pinned": true
       },
       {
+        "name": "Pixel-Bloom",
+        "url": "https://github.com/JesseShawCodes/pixel-bloom",
+        "pinned": true
+      },
+      {
         "name": "dadgad",
-        "url": "https://github.com/JesseShawCodes/dadgad",
-        "pinned": false
+        "url": "https://github.com/JesseShawCodes/Dadgad",
+        "pinned": true
       }
     ]
   },
@@ -171,7 +181,6 @@
     "lead": "Sorry, we couldn't find that page. It may have been moved, renamed, or the address might be mistyped.",
     "suggestionsHeading": "This may be more of what you're looking for",
     "backHome": "Back to home",
-    "destinations": [
-    ]
+    "destinations": []
   }
 }

@@ -18,11 +18,15 @@ jest.mock('../../config/locale', () => ({
       githubPrompt: 'Check out my GitHub',
       githubLinkText: 'visit my GitHub profile',
       loading: 'Loading...',
+      githubRepoLabel: 'GitHub',
+      lastUpdatedLabel: 'Last updated',
+      createdAtLabel: 'Created',
       projects: [
         {
           name: 'Mock Project',
           description: 'A mock project',
           link: 'https://example.com',
+          github: 'https://github.com/TestUser/mock-project',
           logo: { url: '/logo.png' },
           technologies: [],
         },
@@ -50,7 +54,12 @@ jest.mock('../../config/locale', () => ({
 
 jest.mock('../components/Repo', () => {
   return function MockRepo({ repo }) {
-    return <h3>{repo.name}</h3>;
+    return (
+      <div>
+        <h3>{repo.name}</h3>
+        {repo.createdAt ? <p>{`created:${repo.createdAt}`}</p> : null}
+      </div>
+    );
   };
 });
 
@@ -66,6 +75,7 @@ describe('Portfolio Page', () => {
         language: 'JavaScript',
         description: 'desc',
         topics: [],
+        created_at: '2023-01-10T12:00:00Z',
       },
       {
         name: 'pinned-second',
@@ -73,6 +83,7 @@ describe('Portfolio Page', () => {
         language: 'JavaScript',
         description: 'desc',
         topics: [],
+        created_at: '2022-06-01T12:00:00Z',
       },
       {
         name: 'also-pinned',
@@ -80,6 +91,7 @@ describe('Portfolio Page', () => {
         language: 'JavaScript',
         description: 'desc',
         topics: [],
+        created_at: '2021-03-15T12:00:00Z',
       },
       {
         name: 'not-selected',
@@ -87,6 +99,17 @@ describe('Portfolio Page', () => {
         language: 'JavaScript',
         description: 'desc',
         topics: [],
+        created_at: '2020-01-01T12:00:00Z',
+      },
+      {
+        name: 'mock-project',
+        html_url: 'https://github.com/TestUser/mock-project',
+        language: 'TypeScript',
+        description: 'project desc',
+        topics: [],
+        created_at: '2024-05-01T12:00:00Z',
+        pushed_at: '2026-11-20T12:00:00Z',
+        updated_at: '2026-11-19T12:00:00Z',
       },
     ]);
   });
@@ -101,7 +124,14 @@ describe('Portfolio Page', () => {
     });
 
     expect(screen.getByText('Mock Project')).toBeInTheDocument();
+    expect(screen.getByText('GitHub').closest('a')).toHaveAttribute(
+      'href',
+      'https://github.com/TestUser/mock-project'
+    );
+    expect(screen.getByText(/Last updated/)).toBeInTheDocument();
+    expect(screen.getByText(/November 20, 2026/)).toBeInTheDocument();
     expect(screen.getByText('pinned-second')).toBeInTheDocument();
+    expect(screen.getByText('created:2022-06-01T12:00:00Z')).toBeInTheDocument();
     expect(screen.queryByText('not-selected')).not.toBeInTheDocument();
   });
 
@@ -143,6 +173,24 @@ describe('Portfolio Page', () => {
 
     await waitFor(() => {
       expect(screen.getByText('pinned-second')).toBeInTheDocument();
+    });
+  });
+
+  it('matches selected repos case-insensitively by URL', async () => {
+    mockFetchGitHubData.mockResolvedValue([
+      {
+        name: 'Unpinned-First',
+        html_url: 'https://github.com/TestUser/Unpinned-First',
+        language: 'JavaScript',
+        description: 'desc',
+        topics: [],
+      },
+    ]);
+
+    render(<Page />);
+
+    await waitFor(() => {
+      expect(screen.getByText('unpinned-first')).toBeInTheDocument();
     });
   });
 });
