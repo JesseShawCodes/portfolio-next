@@ -55,6 +55,8 @@
     "githubRepoLabel": "GitHub",
     "lastUpdatedLabel": "Last updated",
     "createdAtLabel": "Created",
+    "showMoreLabel": "Show more",
+    "showLessLabel": "Show less",
     "loading": "Loading...",
     "projects": [
       {

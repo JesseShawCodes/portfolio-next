@@ -3,6 +3,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { formatMyDateDetail } from "../services/services";
 import TechnologyItem from "./TechnologyItem";
+import ExpandableText from "./ExpandableText";
 import { fetchGitHubData } from "../services/fetchGitHubData";
 import { getLocale } from "../../config/locale";
 
@@ -244,7 +245,11 @@ export default function Repo({ repo, githubUsername }) {
                   </Link>
                   {formatMyDateDetail(commit.date)}
                 </h5>
-                <div style={{ whiteSpace: "pre-wrap" }}>{commit.message}</div>
+                <ExpandableText
+                  text={commit.message}
+                  showMoreLabel={portfolio.showMoreLabel}
+                  showLessLabel={portfolio.showLessLabel}
+                />
               </li>
             ))}
           </ul>

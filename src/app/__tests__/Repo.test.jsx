@@ -1,5 +1,5 @@
 import React from 'react';
-import { act, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 
 const mockFetchGitHubData = jest.fn();
 
@@ -236,7 +236,9 @@ describe('Repo component', () => {
     expect(screen.queryByRole('link', { name: /Passing/ })).not.toBeInTheDocument();
   });
 
-  it('preserves newlines in commit messages', async () => {
+  it('shortens multiline commit messages until expanded', async () => {
+    const fullMessage = 'Subject line\n\n* Bullet one\n* Bullet two';
+
     mockGithubResponses({
       commits: [
         {
@@ -244,7 +246,7 @@ describe('Repo component', () => {
           html_url: 'https://github.com/test/test-repo/commit/abcdef1234567890',
           commit: {
             author: { date: '2025-09-04T12:34:56Z' },
-            message: 'Subject line\n\n* Bullet one\n* Bullet two',
+            message: fullMessage,
           },
         },
       ],
@@ -252,15 +254,20 @@ describe('Repo component', () => {
 
     render(<Repo repo={mockRepo} githubUsername="test" />);
 
-    let message;
     await waitFor(() => {
-      message = screen.getByText((_, element) =>
-        element?.textContent === 'Subject line\n\n* Bullet one\n* Bullet two'
-      );
-      expect(message).toBeInTheDocument();
+      expect(screen.getByText('Subject line')).toBeInTheDocument();
     });
 
+    expect(screen.queryByText(/\* Bullet one/)).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Show more' })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Show more' }));
+
+    const message = screen.getByText((_, element) =>
+      element?.textContent === fullMessage
+    );
     expect(message).toHaveStyle({ whiteSpace: 'pre-wrap' });
+    expect(screen.getByRole('button', { name: 'Show less' })).toBeInTheDocument();
   });
 
   it('hides commits section when fetch returns no commits', async () => {
