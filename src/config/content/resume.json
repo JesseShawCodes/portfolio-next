@@ -1,4 +1,14 @@
 {
+  "heading": "Resume",
+  "summary": "Summary",
+  "summaryContent": [
+    "I am a full-stack software engineer with 8+ years of experience building, modernizing, and maintaining applications across healthcare, government, and commercial environments.",
+    "I specialize in developing scalable applications using Ruby on Rails, React, and modern web technologies, with experience spanning backend architecture, database design, API development, and intuitive, accessible frontend experiences.",
+    "My approach to engineering extends beyond writing code. I take ownership of complex projects, understanding business requirements, collaborating with cross-functional teams, and translating those requirements into reliable, maintainable software. With an additional background in project management, I bring a broader perspective to technical problem-solving, product development, and delivering solutions that meet both user and business needs."
+  ],
+  "workExperience": "Work Experience",
+  "education": "Education",
+  "downloadCv": "Download CV",
   "workExperiences": {
     "data": [
       {
@@ -16,39 +26,72 @@
           "Improved application reliability and observability by integrating and leveraging tools like Honeybadger for error monitoring and debugging production issues.",
           "Identified and mitigated performance risks by analyzing N+1 queries and data-loading inefficiencies to improve scalability of provider search and listing features.",
           "Implemented data migration and seeding workflows using tools like AfterParty to support new healthcare features.",
-          "Performed cross-application regression analysis and release validation, including reviewing Honeybadger incidents, identifying problematic commits, implementing and testing fixes, and conducting final issue audits to improve reliability across a multi-service healthcare platform.",
+          "Performed cross-application regression analysis and production release validation across a multi-service healthcare platform. This includes reviewing Honeybadger incidents, identifying problematic commits, implementing and testing fixes, and performing targeted regression testing to verify application stability before release.",
           "Delivered features for email/SMS notification systems, patient communication workflows, and localization work, including Spanish translation fixes.",
           "Collaborated cross-functionally with mobile, QA, product, and analytics teams, including testing, debugging in QA, and production validation.",
-          "Contributed to Adobe Analytics integration to improve tracking visibility and data-driven decision-making.",
+          "Implemented and enhanced Adobe Analytics integrations to improve application event tracking and support data-driven product experimentation.",
           "Strengthened test coverage and code quality through RSpec and frontend testing, while contributing to accessibility improvements.",
           "Contributed to and tested a RabbitMQ-driven SMS notification system, ensuring reservation change events were queued and processed correctly, with experience in event-driven architecture and background jobs."
         ],
-        "technologies": ["Ruby on Rails", "React", "MySQL", "Docker", "Cursor"],
-        "secondarytechnologies": ["Honeybadger", "Rails Testing", "LaunchDarkly", "RSpec", "Figma", "AWS"]
+        "technologies": [
+          "Ruby on Rails",
+          "Ruby",
+          "React",
+          "MySQL",
+          "Docker",
+          "TypeScript",
+          "JavaScript",
+          "LaunchDarkly",
+          "RSpec"
+        ],
+        "secondarytechnologies": [
+          "Honeybadger",
+          "AfterParty",
+          "Figma",
+          "RabbitMQ"
+        ]
       },
       {
         "title": "Senior Web Developer",
-        "company": "Amentum",
+        "company": "Amentum (formerly Jacobs Engineering Group)",
         "startdate": "2020-02-01",
         "enddate": "2025-10-01",
         "description": [
           "Led front-end development for the UX/UI team, delivering responsive, accessible user interfaces for web-based applications within the U.S. Department of Defense.",
-          "Led front-end development for product relaunch landing page, including a Drupal CMS integration into a Ruby on Rails environment to enable dynamic content management.",
+          "Led frontend development for a product relaunch, including a landing page and a Drupal CMS integration into a Ruby on Rails environment.",
           "Implemented front-end architecture using Turbo, Stimulus, and ViewComponents to build interactive, performant user interfaces.",
           "Collaborated regularly with designers using Figma and Webflow to translate design prototypes into production-ready interfaces.",
-          "Developed multiple project dashboards and calendar interfaces using Hotwire (Turbo and Stimulus), FullCalendar.js, and SwiperJs.",
+          "Developed multiple project dashboards and calendar interfaces using Hotwire (Turbo and Stimulus), FullCalendar.js, and Swiper.js.",
           "Advocated for front-end best practices in accessibility (WCAG compliance), responsive design, and modular component architecture.",
           "Implemented responsive layouts using CSS Grid, Flexbox, and SCSS partials with Rails ViewComponents.",
           "Optimized front-end load performance by refactoring the asset pipeline and leveraging lazy loading.",
           "Built reusable UI components for a design system, enhancing consistency across multiple Rails applications.",
           "Developed and maintained automated UI and unit tests leveraging the Minitest framework to guarantee robust code quality.",
-          "Actively contributed to Agile ceremonies – design reviews, sprint retrospectives, and daily standups – representing the front-end perspective.",
+          "Actively contributed to Agile ceremonies \u2013 design reviews, sprint retrospectives, and daily standups \u2013 representing the front-end perspective.",
           "Developed data management application utilizing React for the front end and a Django backend.",
-          "Designed and implemented Rails models, controllers, and database schemas to support new front-end features, ensuring scalable data structures and efficient API endpoints.",
+          "Designed and implemented backend functionality within Ruby on Rails applications, include ActiveRecord models, controllers, and API endpoints. Collaborated with other developers and designers to translate application requirements into maintainable backend services and efficient data structures.",
           "Streamlined application deployments to AWS infrastructure through collaborative efforts with DevOps teams, leveraging GitLab CI/CD for automated builds and releases."
         ],
-        "technologies": ["Ruby on Rails", "PostgreSQL", "Docker", "Drupal"],
-        "secondarytechnologies": ["MySQL", "Django", "Bash Scripting", "Figma", "Amazon Web Services", "PyTest", "Rails Testing", "FullCalendar", "Google Analytics"]
+        "technologies": [
+          "Ruby on Rails",
+          "PostgreSQL",
+          "Docker",
+          "Drupal",
+          "React",
+          "Django",
+          "Python"
+        ],
+        "secondarytechnologies": [
+          "MySQL",
+          "Django",
+          "Bash Scripting",
+          "Figma",
+          "Amazon Web Services",
+          "pytest",
+          "Minitest",
+          "FullCalendar",
+          "Google Analytics"
+        ]
       },
       {
         "title": "Web Developer",
@@ -56,17 +99,28 @@
         "startdate": "2018-10-01",
         "enddate": "2020-02-01",
         "description": [
-          "Served as the sole front-end developer, collaborating closely with design, marketing, and operations teams to maintain and enhance the company's e-commerce experience.",
+          "Served as the sole web developer responsible for maintaining and enhancing the company's e-commerce platform, partnering with design, marketing, and operations teams to deliver customer-facing experiences.",
           "Built and optimized responsive, mobile-first UI components using HTML, CSS, JavaScript, and jQuery within Salesforce Commerce Cloud (Demandware).",
           "Translated Photoshop designs into production ready landing pages for promotional campaigns and seasonal events.",
           "Partnered with the creative team to ensure pixel-perfect UX/UI implementation and advised on web accessibility, responsive design, and UX best practices.",
           "Improved SEO performance and site speed, implementing structured data, meta-tagging, lazy loading, and template optimizations to boost organic visibility.",
-          "Developed and tested A/B experiments using the Monetate platform, leading to a 10–15% lift in conversion rate and a 15–20% increase in revenue per session.",
-          "Integrated third-party services (Bronto, Channel Advisor, Facebook, Google Analytics) and maintained cross-system data accuracy.",
+          "Developed and tested A/B experiments using the Monetate platform, leading to a 10\u201315% lift in conversion rate and a 15\u201320% increase in revenue per session.",
+          "Integrated third-party services (Bronto, ChannelAdvisor, Facebook, Google Analytics) and maintained cross-system data accuracy.",
           "Managed and optimized Commerce Cloud backend pipelines supporting product feeds and payment workflows, ensuring seamless integration between front-end and back-end systems."
         ],
-        "technologies": ["Salesforce Commerce Cloud", "jQuery", "JavaScript", "HTML", "CSS"],
-        "secondarytechnologies": ["Monetate (A/B Testing)", "Google Analytics", "Bronto", "ChannelAdvisor"]
+        "technologies": [
+          "Salesforce Commerce Cloud",
+          "jQuery",
+          "JavaScript",
+          "HTML",
+          "CSS"
+        ],
+        "secondarytechnologies": [
+          "Monetate (A/B Testing)",
+          "Google Analytics",
+          "Bronto",
+          "ChannelAdvisor"
+        ]
       },
       {
         "title": "Web Development Java Instructional Assistant (Contract)",
@@ -80,16 +134,24 @@
         ]
       },
       {
-        "title": "Web Developer",
-        "company": "Jesse Shaw Codes (Freelance)",
+        "title": "Independent Software Developer",
+        "company": "Jesse Shaw Codes",
         "startdate": "2018-05-01",
         "enddate": null,
         "description": [
-          "Developed React.js web applications to make desktop applications mobile friendly and implemented application functions using Redux.",
-          "Integrated RESTful APIs in React.js application to enhance functionality and improve the user interface with real-time data fetching.",
-          "Developed custom Wordpress themes incorporating client branding to ensure responsive design across all devices."
+          "Independently design, develop, and maintain software projects, working across application architecture, frontend development, backend services, API integrations, and deployment workflows.",
+          "Developed a fallback music discovery and exploration application using Next.js, React, Django, and PostgreSQL. Integrate the Apple Music, API and exploring AI-powered features to create richer, data driven music experiences.",
+          "Pixel Bloom: Exploring generative, art and creative coding through the development of interactive, visual experiences, combining programming, and visual design to create original digital artwork.",
+          "JUCE Synthesizer: Developing a custom audio plug-in using C++ and the JUCE framework, exploring audio, application development, MIDI input, and integration with digital audio workflows.",
+          "Developed React and Redux Applications, integrated RESTful APIs, and built custom WordPress themes, translating application and client requirements into responsive, maintainable web experiences."
         ],
-        "technologies": ["React", "Django", "Python", "Next.JS", "P5JS"]
+        "technologies": [
+          "React",
+          "Django",
+          "Python",
+          "Next.js",
+          "p5.js"
+        ]
       },
       {
         "title": "Substitute Teacher",
@@ -114,16 +176,19 @@
           "Managed the development and timely submission of key deliverables (e.g., project management plan, work breakdown structure, etc.).",
           "Coordinated and facilitated client meetings and working sessions with key stakeholders.",
           "Created and launched the National Women's Business Council's GROW Her Business website built with WordPress.",
-          "Designed, developed, and deployed surveys using Survey Monkey and the MAX Survey tool. These surveys supported research for Women's Business Centers, the Regional Innovation Cluster (RIC), and the ScaleUp Initiative and provided input to project findings."
+          "Designed, developed, and deployed surveys using SurveyMonkey and the MAX Survey tool. These surveys supported research for Women's Business Centers, the Regional Innovation Cluster (RIC), and the ScaleUp Initiative and provided input to project findings."
         ],
-        "technologies": ["STATA", "Wordpress"]
+        "technologies": [
+          "STATA",
+          "WordPress"
+        ]
       }
     ]
   },
   "educations": {
     "data": [
       {
-        "schoolName": "Chegg Skills (Formerly Thinkful)",
+        "schoolName": "Thinkful (Now Chegg Skills)",
         "degree": "Full Stack Development",
         "field": "Web Development",
         "startDate": "2018-01-01",
@@ -131,14 +196,14 @@
       },
       {
         "schoolName": "University of Maryland",
-        "degree": "Bachelor's of Arts",
+        "degree": "Bachelor of Arts",
         "field": "Economics",
         "startDate": "2006-09-01",
         "endDate": "2010-05-01"
       },
       {
         "schoolName": "Anne Arundel Community College",
-        "degree": "Associates of Science",
+        "degree": "Associate of Science",
         "field": "Physics",
         "startDate": "2005-09-01",
         "endDate": "2007-05-01"

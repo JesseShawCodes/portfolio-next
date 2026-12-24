@@ -1,4 +1,23 @@
-import en from './locales/en.json';
+import shared from './locales/en.json';
+import home from './content/home.json';
+import about from './content/about.json';
+import portfolio from './content/portfolio.json';
+import resume from './content/resume.json';
+
+const en = {
+  ...shared,
+  home,
+  about,
+  portfolio,
+  resume: {
+    heading: resume.heading,
+    summary: resume.summary,
+    summaryContent: resume.summaryContent,
+    workExperience: resume.workExperience,
+    education: resume.education,
+    downloadCv: resume.downloadCv,
+  },
+};
 
 const locales = { en };
 

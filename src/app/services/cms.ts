@@ -1,4 +1,4 @@
-import cmsMock from '../../config/content.json';
+import resumeContent from '../../config/content/resume.json';
 
 function getCmsMock(): boolean {
   return process.env.NEXT_PUBLIC_USE_CMS_MOCK === 'true';
@@ -10,7 +10,7 @@ function getApiUrl(path: string): string {
 
 export async function getCmsWorkExperiences() {
   if (getCmsMock()) {
-    return cmsMock.workExperiences;
+    return resumeContent.workExperiences;
   }
 
   const res = await fetch(getApiUrl('/api/work-experiences?populate=logo'), { cache: 'force-cache' });
@@ -24,7 +24,7 @@ export async function getCmsWorkExperiences() {
 
 export async function getCmsEducations() {
   if (getCmsMock()) {
-    return cmsMock.educations;
+    return resumeContent.educations;
   }
 
   const res = await fetch(getApiUrl('/api/educations'), { cache: 'force-cache' });

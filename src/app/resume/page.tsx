@@ -1,6 +1,7 @@
 import React from 'react';
 import WorkExperienceCard from './WorkExperienceCard';
 import DownloadButton from '../components/DownloadButton';
+import DescriptionContent from '../components/DescriptionContent';
 import EducationCard from './EducationCard';
 import { getLocale } from '../../config/locale';
 import { getCmsEducations, getCmsWorkExperiences } from '../services/cms';
@@ -36,6 +37,8 @@ async function ResumePage() {
       <div className='container'>
         <h1>{resume.heading}</h1>
         <DownloadButton pdfUrl="/JesseShaw_Resume.pdf" />
+        <h2>{resume.summary}</h2>
+        <DescriptionContent description={resume.summaryContent} asParagraphs />
         <h2>{resume.workExperience}</h2>
         {
           projects.map((project: Project, index: number) => (

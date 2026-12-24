@@ -76,6 +76,15 @@ describe('Resume Page', () => {
         expect(title).toBeInTheDocument();
     });
 
+    it('should render the summary section', async () => {
+        const pageContent = await ResumePage();
+
+        render(pageContent);
+
+        expect(screen.getByRole('heading', { name: /Summary/i })).toBeInTheDocument();
+        expect(screen.getByText(/Full-stack software/i)).toBeInTheDocument();
+    });
+
     it('should render the work experience title', async () => {
         const pageContent = await ResumePage();
         
@@ -91,8 +100,9 @@ describe('Resume Page', () => {
         render(pageContent);
 
         const workExperienceTitles = screen.getAllByRole('heading', { level: 2 });
-        expect(workExperienceTitles[1]).toHaveTextContent('Senior Web Developer');
-        expect(workExperienceTitles[2]).toHaveTextContent('Junior Web Developer');
+        expect(workExperienceTitles[0]).toHaveTextContent('Summary');
+        expect(workExperienceTitles[2]).toHaveTextContent('Senior Web Developer');
+        expect(workExperienceTitles[3]).toHaveTextContent('Junior Web Developer');
     });
 
     it('should render the education title', async () => {

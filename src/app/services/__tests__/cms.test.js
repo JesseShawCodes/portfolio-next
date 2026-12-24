@@ -1,4 +1,4 @@
-import cmsMock from '../../../config/content.json';
+import resumeContent from '../../../config/content/resume.json';
 
 describe('cms', () => {
   const originalEnv = process.env;
@@ -25,8 +25,8 @@ describe('cms', () => {
         getCmsEducations,
       } = require('../cms');
 
-      await expect(getCmsWorkExperiences()).resolves.toEqual(cmsMock.workExperiences);
-      await expect(getCmsEducations()).resolves.toEqual(cmsMock.educations);
+      await expect(getCmsWorkExperiences()).resolves.toEqual(resumeContent.workExperiences);
+      await expect(getCmsEducations()).resolves.toEqual(resumeContent.educations);
       expect(global.fetch).not.toHaveBeenCalled();
     });
   });
